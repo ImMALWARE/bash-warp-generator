@@ -1,0 +1,40 @@
+name: Auto-close nonsense issues
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  issues: write
+
+jobs:
+  close-issue:
+    runs-on: ubuntu-slim
+    steps:
+      - name: Check issue and close if needed
+        uses: actions/github-script@v8
+        with:
+          script: |
+            const title = (context.payload.issue.title || '').trim();
+            const body = (context.payload.issue.body || '').trim();
+
+            const bashCommandRegex = /^bash\s+\S+\.sh$/i;
+            const isBashTitle = bashCommandRegex.test(title);
+            const isEmptyOrBashBody = body === '' || bashCommandRegex.test(body);
+
+            if (isBashTitle && isEmptyOrBashBody) {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: context.issue.number,
+                body: 'Issues — это не терминал. В Issues нужно писать о проблемах и багах. Для генерации конфига прочитайте инструкцию на главной странице репозитория'
+              });
+
+              await github.rest.issues.update({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: context.issue.number,
+                state: 'closed',
+                state_reason: 'not_planned'
+              });
+            }

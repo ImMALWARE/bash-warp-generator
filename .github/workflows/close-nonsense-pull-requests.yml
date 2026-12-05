@@ -1,0 +1,38 @@
+name: Auto-close nonsense PRs
+
+on:
+  pull_request_target:
+    types: [opened]
+
+permissions:
+  pull-requests: write
+
+jobs:
+  close-empty-pr:
+    runs-on: ubuntu-slim
+    steps:
+      - name: Check PR and close if needed
+        uses: actions/github-script@v8
+        with:
+          script: |
+            const pr = context.payload.pull_request;
+            const title = (pr.title || '').trim().toLowerCase();
+
+            const isInitialCommit = title === 'initial commit';
+            const hasNoChangedFiles = pr.changed_files === 0;
+
+            if (isInitialCommit && hasNoChangedFiles) {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: pr.number,
+                body: 'Pull Requests нужны для предложения своих изменений в код проекта, а не для генерации конфига. Создавать пустые Pull Requests просто потому, что нажимается кнопка, не нужно. Для генерации конфига прочитайте инструкцию на главной странице репозитория.'
+              });
+
+              await github.rest.pulls.update({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                pull_number: pr.number,
+                state: 'closed'
+              });
+            }

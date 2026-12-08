@@ -51,8 +51,8 @@ bash masque_generator.sh
 ### 1. Клонируйте репозиторий
 
 ```bash
-git clone https://github.com/Kimi-svga/bash-warp-generator-in-Docker-.git
-cd bash-warp-generator-in-Docker-
+git clone https://github.com/ImMALWARE/bash-warp-generator.git
+cd bash-warp-generator
 ```
 
 2. Запустите генерацию

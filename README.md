@@ -77,7 +77,7 @@ docker build -t warp-gen .
 
 # Запустить с монтированием папки для конфига
 mkdir -p output
-docker run --rm -v $(pwd)/output:/app/output warp-gen
+docker run --rm -v "$(pwd)/output:/app/output" warp-gen
 ```
 
 После этого warp.conf также появится в папке output/ на вашем хосте.

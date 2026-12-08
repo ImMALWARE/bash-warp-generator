@@ -1,5 +1,5 @@
 """Генератор конфига Cloudflare WARP для AmneziaWG."""
-
+import os
 import json
 import subprocess
 import sys
@@ -103,7 +103,7 @@ Endpoint = 162.159.192.1:500
     output_dir.mkdir(parents=True, exist_ok=True)
     output_file = output_dir / "warp.conf"
     output_file.write_text(conf)
-
+    os.chmod(output_file, 0o600)  # Только владелец может читать
     print(f"✅ Успех! Конфиг сохранен в: {output_file}")
 
 

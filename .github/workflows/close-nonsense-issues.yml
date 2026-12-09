@@ -18,7 +18,7 @@ jobs:
             const title = (context.payload.issue.title || '').trim();
             const body = (context.payload.issue.body || '').trim();
 
-            const bashCommandRegex = /^bash\s+\S+\.sh$/i;
+            const bashCommandRegex = /^`?bash\s+[a-z0-9_./-]+(?:\s+[a-z0-9_./-]+)?\s*\.sh`?$/i;
             const isBashTitle = bashCommandRegex.test(title);
             const isEmptyOrBashBody = body === '' || bashCommandRegex.test(body);
 

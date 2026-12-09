@@ -1,0 +1,8 @@
+version: '3.8'
+
+services:
+  warp-gen:
+    build: .
+    container_name: warp-gen
+    volumes:
+      - ./output:/app/output 
